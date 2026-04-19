@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff4d6d,#ff9a9e,#ffdde1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:sans-serif;
+    color:white;
+    text-align:center;
+}
+
+/* قلوب الخلفية */
+.heart{
+    position:absolute;
+    color:#ff1f4b;
+    animation:float 6s linear forwards;
+    font-size:18px;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* شاشة الباسورد */
+#login{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#1a0000,#660000);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:100;
+}
+
+#login h1{
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+input{
+    padding:12px;
+    border:none;
+    border-radius:20px;
+    text-align:center;
+    font-size:16px;
+    outline:none;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 25px;
+    border:none;
+    border-radius:20px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+}
+
+/* المحتوى */
+#content{
+    display:none;
+    width:90%;
+    max-width:500px;
+    z-index:10;
+}
+
+/* الصورة */
+img{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    border:4px solid white;
+    box-shadow:0 0 30px white;
+    opacity:0;
+    transform:scale(0.5);
+    transition:2s;
+    object-fit:cover;
+}
+
+/* النص */
+#text{
+    font-size:20px;
+    font-weight:bold;
+    margin-top:20px;
+    line-height:1.7;
+    min-height:120px;
+}
+
+/* الفيديو */
+video{
+    width:100%;
+    margin-top:20px;
+    border-radius:15px;
+    display:none;
+    opacity:0;
+    transition:2s;
+    object-fit:cover;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+    <h1>wardityyyy ❤️</h1>
+    <input type="password" id="pass" placeholder="Enter Password">
+    <button onclick="check()">دخول ❤️</button>
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+
+    <img id="photo" src="mylove.jpg">
+
+    <div id="text"></div>
+
+    <video id="video" loop playsinline>
+        <source src="sound.mp4" type="video/mp4">
+    </video>
+
+</div>
+
+<script>
+
+// 🔐 كلمة السر
+const PASSWORD = "ABL";
+
+// قلوب
+function heart(){
+    let h=document.createElement("div");
+    h.classList.add("heart");
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(Math.random()*20+10)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+setInterval(heart,300);
+
+// 🔓 تحقق الباسورد
+function check(){
+    let val=document.getElementById("pass").value;
+
+    if(val===PASSWORD){
+        document.getElementById("login").style.display="none";
+        document.getElementById("content").style.display="block";
+
+        start();
+    }else{
+        alert("Wrong password ❤️");
+    }
+}
+
+// ❤️ النص
+const text = `بصي انا مش متعود اقول الكلام ده لحد،
+بس انتي غير أي حد
+
+انتي اللي قلبي ارتاحلها من أول ما شوفتك،
+ومن وسط بنات كتير انتي اللي شدّتيني
+
+لما بكلمك بحس براحة وسعادة مش طبيعية،
+بحب فيكي ضحكتك وصوتك وجمالك وكل حاجة فيكي
+
+أنا مش عارف ليه بقيت شاعر كده،
+بس كل اللي أنا متأكد منه إن أنا مبسوط إني عرفتك 
+
+بحبك يا وردتي ❤️`;
+
+let i=0;
+let out="";
+
+// تشغيل المشهد
+function start(){
+
+    // صورة تظهر تدريجي
+    setTimeout(()=>{
+        let img=document.getElementById("photo");
+        img.style.opacity="1";
+        img.style.transform="scale(1)";
+    },500);
+
+    type();
+}
+
+// كتابة حرف حرف
+function type(){
+    if(i<text.length){
+        out+=text[i];
+        document.getElementById("text").innerHTML=out;
+        i++;
+        setTimeout(type,30);
+    }else{
+        showVideo();
+    }
+}
+
+// فيديو النهاية + تشغيل الصوت بعد ضغط
+function showVideo(){
+    let v=document.getElementById("video");
+    v.style.display="block";
+    setTimeout(()=>v.style.opacity="1",300);
+
+    // حل مشكلة الصوت في الموبايل
+    document.body.addEventListener("click",()=>{
+        v.muted=false;
+        v.play();
+    },{once:true});
+}
+
+</script>
+
+</body>
+</html>
